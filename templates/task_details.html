@@ -1,0 +1,76 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-tasks"></i> Task Details</h2>
+        <a href="{{ url_for('dev_dashboard') }}" class="btn-outline">Back to Dashboard</a>
+    </div>
+    
+    <div class="lead-summary-card mb-4">
+        <h3>Client & Lead Information</h3>
+        <p><strong>Client:</strong> {{ lead.client_name }} ({{ lead.business_name }})</p>
+        <p><strong>Requirement:</strong> {{ lead.requirement }}</p>
+        <p><strong>Priority:</strong> <span class="badge priority-{{ lead.priority|lower }}">{{ lead.priority }}</span></p>
+    </div>
+
+    <div class="task-instructions mb-4">
+        <h3>Admin Instructions</h3>
+        <div class="instruction-box">
+            {{ task.instructions }}
+        </div>
+    </div>
+
+    <!-- Interconnected Timeline -->
+    <div class="timeline-container mb-4">
+        <h3>Lead Lifecycle Timeline</h3>
+        <ul class="timeline-list">
+            {% for event in lead.timeline %}
+            <li>
+                <div class="timeline-date">{{ event.date.strftime('%b %d, %H:%M') }}</div>
+                <div class="timeline-content">
+                    <strong>{{ event.action }}</strong>
+                    <span class="timeline-by">by {{ event.by }}</span>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <form method="POST" action="{{ url_for('task_details', task_id=task._id) }}" class="crm-form">
+        <div class="form-group">
+            <label for="status">Update Status</label>
+            <select id="status" name="status" required>
+                <option value="Assigned" {% if task.status == 'Assigned' %}selected{% endif %}>Assigned</option>
+                <option value="Accepted" {% if task.status == 'Accepted' %}selected{% endif %}>Accepted</option>
+                <option value="In Progress" {% if task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+                <option value="Completed" {% if task.status == 'Completed' %}selected{% endif %}>Completed</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="remarks">Work Remarks (Optional)</label>
+            <textarea id="remarks" name="remarks" rows="4" placeholder="Add any notes about your work progress...">{{ task.remarks }}</textarea>
+        </div>
+
+        <div class="form-group" id="deployment-link-group" style="display: {% if task.status == 'Completed' %}block{% else %}none{% endif %};">
+            <label for="deployed_link">Deployed Project Link</label>
+            <input type="url" id="deployed_link" name="deployed_link" class="form-control" placeholder="https://..." value="{{ task.deployed_link or '' }}">
+            <small class="text-muted mt-1" style="display: block;">Provide the final link to the deployed project for Admin verification.</small>
+        </div>
+        
+        <script>
+            document.getElementById('status').addEventListener('change', function() {
+                var deployGroup = document.getElementById('deployment-link-group');
+                if (this.value === 'Completed') {
+                    deployGroup.style.display = 'block';
+                } else {
+                    deployGroup.style.display = 'none';
+                }
+            });
+        </script>
+        
+        <button type="submit" class="btn-primary btn-lg mt-3"><i class="fas fa-sync-alt"></i> Update Task</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-tachometer-alt"></i> BDE Dashboard</h2>
+    <div class="header-actions">
+        <a href="{{ url_for('add_lead') }}" class="btn-primary"><i class="fas fa-plus"></i> Add New Lead</a>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon bg-primary"><i class="fas fa-bullhorn"></i></div>
+        <div class="stat-details">
+            <h3>Total Leads</h3>
+            <p class="stat-number">{{ total_leads }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon bg-warning"><i class="fas fa-clock"></i></div>
+        <div class="stat-details">
+            <h3>Pending Leads</h3>
+            <p class="stat-number">{{ pending_leads }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="table-container mt-4">
+    <div class="table-header">
+        <h3>Recent Leads</h3>
+        <a href="{{ url_for('bde_leads') }}" class="btn-outline">View All</a>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Client</th>
+                <th>Business</th>
+                <th>Requirement</th>
+                <th>Status</th>
+                <th>Priority</th>
+                <th>Added On</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads[:5] %}
+            <tr>
+                <td>
+                    <strong>{{ lead.client_name }}</strong><br>
+                    <small>{{ lead.email }}</small>
+                </td>
+                <td>{{ lead.business_name }}</td>
+                <td>{{ lead.requirement[:30] }}{% if lead.requirement|length > 30 %}...{% endif %}</td>
+                <td><span class="badge badge-{{ lead.status|lower|replace(' ', '-') }}">{{ lead.status }}</span></td>
+                <td><span class="badge priority-{{ lead.priority|lower }}">{{ lead.priority }}</span></td>
+                <td>{{ lead.created_at.strftime('%Y-%m-%d') }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No leads found. Start by adding one!</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

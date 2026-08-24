@@ -1,0 +1,59 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-list"></i> Lead History</h2>
+    <a href="{{ url_for('bde_dashboard') }}" class="btn-outline">Back to Dashboard</a>
+</div>
+
+<div class="table-container mt-4">
+    <table>
+        <thead>
+            <tr>
+                <th>Client Info</th>
+                <th>Requirement</th>
+                <th>Quote</th>
+                <th>Status & Priority</th>
+                <th>Latest Activity</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for lead in leads %}
+            <tr>
+                <td>
+                    <strong>{{ lead.client_name }}</strong><br>
+                    <small>{{ lead.business_name }}</small><br>
+                    <small><i class="fas fa-phone"></i> {{ lead.phone }}</small>
+                </td>
+                <td>{{ lead.requirement }}</td>
+                <td>${{ lead.quoted_amount }}</td>
+                <td>
+                    <span class="badge badge-{{ lead.status|lower|replace(' ', '-') }}">{{ lead.status }}</span><br>
+                    <span class="badge priority-{{ lead.priority|lower }} mt-1">{{ lead.priority }}</span>
+                </td>
+                <td>
+                    <div style="max-width: 250px; font-size: 0.8rem;">
+                        {% if lead.timeline %}
+                            {% set last_event = lead.timeline[-1] %}
+                            <strong>Latest:</strong> {{ last_event.action }} <em>({{ last_event.date.strftime('%b %d') }})</em>
+                        {% else %}
+                            No activity yet.
+                        {% endif %}
+                    </div>
+                </td>
+                <td>
+                    {% if lead.phone %}
+                    <a href="#" onclick="openWhatsApp('{{ lead.phone }}'); return false;" class="btn-icon whatsapp-btn" title="Contact via WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="6" class="text-center">No leads found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

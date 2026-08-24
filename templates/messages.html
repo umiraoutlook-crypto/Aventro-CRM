@@ -1,0 +1,71 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="messages-container">
+    <div class="messages-sidebar">
+        <h3 class="sidebar-title">Conversations</h3>
+        <ul class="user-list">
+            {% for u in chat_users %}
+            <li class="{% if selected_user_id == u._id|string %}active{% endif %}">
+                <a href="{{ url_for('messages', user=u._id) }}">
+                    <div class="user-avatar"><i class="fas fa-user"></i></div>
+                    <div class="user-info">
+                        <span class="user-name">{{ u.name }}</span>
+                        <span class="user-role">{{ u.role }}</span>
+                    </div>
+                </a>
+            </li>
+            {% else %}
+            <li class="no-users">No users available to chat.</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="messages-main">
+        {% if selected_user_id %}
+            <div class="chat-header">
+                {% set selected = chat_users|selectattr("_id", "equalto", selected_user_id|default('none', true))|first %}
+                {% for u in chat_users %}
+                    {% if u._id|string == selected_user_id %}
+                        <h3><i class="fas fa-comment"></i> Chat with {{ u.name }}</h3>
+                    {% endif %}
+                {% endfor %}
+            </div>
+            
+            <div class="chat-history" id="chatHistory">
+                {% for msg in conversation %}
+                    <div class="message {% if msg.sender_id == session_user_id %}message-sent{% else %}message-received{% endif %}">
+                        <div class="message-bubble">
+                            {{ msg.content }}
+                        </div>
+                        <div class="message-time">{{ msg.timestamp.strftime('%H:%M, %b %d') }}</div>
+                    </div>
+                {% else %}
+                    <div class="no-messages">Start the conversation...</div>
+                {% endfor %}
+            </div>
+
+            <div class="chat-input">
+                <form method="POST" action="{{ url_for('messages') }}">
+                    <input type="hidden" name="receiver_id" value="{{ selected_user_id }}">
+                    <input type="text" name="content" placeholder="Type a message..." required autocomplete="off">
+                    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </form>
+            </div>
+        {% else %}
+            <div class="chat-empty">
+                <i class="fas fa-comments text-muted"></i>
+                <p>Select a user to start messaging.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<script>
+    // Auto scroll to bottom
+    const chatHistory = document.getElementById('chatHistory');
+    if (chatHistory) {
+        chatHistory.scrollTop = chatHistory.scrollHeight;
+    }
+</script>
+{% endblock %}

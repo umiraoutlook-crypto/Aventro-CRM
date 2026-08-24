@@ -1,0 +1,159 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-user-shield"></i> Admin Dashboard</h2>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon bg-info"><i class="fas fa-users"></i></div>
+        <div class="stat-details">
+            <h3>BDEs</h3>
+            <p class="stat-number">{{ bdes|length }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon bg-secondary"><i class="fas fa-code"></i></div>
+        <div class="stat-details">
+            <h3>Developers</h3>
+            <p class="stat-number">{{ devs|length }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon bg-primary"><i class="fas fa-briefcase"></i></div>
+        <div class="stat-details">
+            <h3>Total Leads</h3>
+            <p class="stat-number">{{ leads|length }}</p>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon bg-success"><i class="fas fa-tasks"></i></div>
+        <div class="stat-details">
+            <h3>Total Tasks</h3>
+            <p class="stat-number">{{ tasks|length }}</p>
+        </div>
+    </div>
+</div>
+
+<div class="admin-sections mt-4">
+    <div class="section-card">
+        <div class="table-header">
+            <h3>Recent Leads</h3>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Client</th>
+                        <th>BDE</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for lead in leads[:5] %}
+                    <tr>
+                        <td><strong>{{ lead.client_name }}</strong></td>
+                        <td>{{ lead.bde_name }}</td>
+                        <td><span class="badge badge-{{ lead.status|lower|replace(' ', '-') }}">{{ lead.status }}</span></td>
+                        <td>
+                            {% if lead.status == 'Pending' %}
+                            <a href="{{ url_for('assign_task', lead_id=lead._id) }}" class="btn-sm btn-primary">Assign Task</a>
+                            {% endif %}
+                            <button class="btn-sm btn-outline" onclick="toggleDetails('{{ lead._id }}')"><i class="fas fa-eye"></i> View</button>
+                        </td>
+                    </tr>
+                    <tr id="details-{{ lead._id }}" style="display: none; background: rgba(0,0,0,0.1);">
+                        <td colspan="4" style="text-align: left; padding: 1.5rem; border-left: 3px solid var(--primary-color);">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div>
+                                    <strong>Phone:</strong> 
+                                    {% if lead.phone %}
+                                        <a href="#" onclick="openWhatsApp('{{ lead.phone }}'); return false;" style="color: var(--primary-color); text-decoration: none;">
+                                            <i class="fab fa-whatsapp"></i> {{ lead.phone }}
+                                        </a>
+                                    {% else %}
+                                        N/A
+                                    {% endif %}
+                                    <br>
+                                    <strong>Email:</strong> {{ lead.email }}<br>
+                                    <strong>Added On:</strong> {{ lead.created_at.strftime('%Y-%m-%d %H:%M') }}
+                                </div>
+                                <div>
+                                    <strong>Business:</strong> {{ lead.business_name }}<br>
+                                    <strong>Priority:</strong> <span class="badge priority-{{ lead.priority|lower }}">{{ lead.priority }}</span><br>
+                                    <strong>Value:</strong> ${{ lead.quoted_amount }}
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <strong>Requirement:</strong>
+                                <p style="margin-top: 0.5rem; color: var(--text-muted);">{{ lead.requirement }}</p>
+                            </div>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center">No leads found.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <script>
+            function toggleDetails(id) {
+                var row = document.getElementById('details-' + id);
+                if (row.style.display === 'none') {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        </script>
+    </div>
+
+    <div class="section-card mt-4">
+        <div class="table-header">
+            <h3>Recent Tasks</h3>
+        </div>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Lead Info</th>
+                        <th>Developer</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for task in tasks[:5] %}
+                    <tr>
+                        <td>
+                            {% for lead in leads %}
+                                {% if lead._id|string == task.lead_id|string %}
+                                    <strong>{{ lead.client_name }}</strong><br>
+                                    <small>{{ lead.requirement[:30] }}...</small>
+                                {% endif %}
+                            {% endfor %}
+                        </td>
+                        <td>{{ task.dev_name }}</td>
+                        <td><span class="badge badge-{{ task.status|lower|replace(' ', '-') }}">{{ task.status }}</span></td>
+                        <td>
+                            {% if task.status == 'Completed' %}
+                                {% if task.deployed_link %}
+                                <a href="{{ task.deployed_link }}" target="_blank" class="btn-sm btn-outline mb-1" style="display:inline-block;"><i class="fas fa-external-link-alt"></i> View Deployment</a>
+                                {% endif %}
+                                <form action="{{ url_for('verify_task', task_id=task._id) }}" method="POST" style="display:inline;">
+                                    <button type="submit" class="btn-sm btn-success"><i class="fas fa-check"></i> Verify</button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center">No tasks assigned yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

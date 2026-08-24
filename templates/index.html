@@ -1,0 +1,160 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="landing-page">
+    <!-- Hero Section -->
+    <div class="hero-section modern-hero">
+        <video autoplay loop muted playsinline class="hero-bg-video">
+            <source src="{{ url_for('static', filename='hero_bg.mp4') }}" type="video/mp4">
+        </video>
+        <div class="hero-content">
+            <span class="badge-premium"></span>
+            <h1 class="gradient-text">
+                <br>
+                <span class="highlight">AVENTRO CRM</span>
+            </h1>
+            <p class="lead-text">
+                Aventro Tech Solutions is an innovation-driven technology startup focused on AI, Agent-Based Systems,
+                and modern software technologies. AVENTRO CRM is our internal ecosystem—transforming ideas into
+                intelligent systems by seamlessly connecting our teams.
+            </p>
+
+            {% if not session_user_id %}
+            <div class="hero-actions">
+                <a href="{{ url_for('register') }}" class="btn-outline btn-lg">Get Started Now <i
+                        class="fas fa-arrow-right"></i></a>
+                <a href="#how-it-works" class="btn-outline btn-lg">Explore Workflow</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- How It Works / Interconnected Workflow -->
+<section id="how-it-works" class="workflow-section container">
+    <div class="section-heading text-center">
+        <h2>An Interconnected Ecosystem</h2>
+        <p>AVENTRO CRM is built on a seamless, 3-tier architecture ensuring no lead is ever dropped and every task is
+            delivered with precision.</p>
+    </div>
+
+    <div class="workflow-steps">
+        <!-- Step 1: BDE -->
+        <div class="workflow-card">
+            <div class="step-number">01</div>
+            <div class="card-icon"><i class="fas fa-bullseye"></i></div>
+            <h3>1. BDE Acquisition</h3>
+            <p><strong>Business Development Executives</strong> capture client requirements, negotiate quotes, and log
+                leads into the system with priority tags and follow-up dates.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle text-success"></i> Lead Logging</li>
+                <li><i class="fas fa-check-circle text-success"></i> Priority Management</li>
+            </ul>
+        </div>
+
+        <div class="workflow-connector"><i class="fas fa-chevron-right"></i></div>
+
+        <!-- Step 2: Admin -->
+        <div class="workflow-card highlight-card">
+            <div class="step-number">02</div>
+            <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>2. Admin Orchestration</h3>
+            <p><strong>Administrators</strong> act as the central nervous system. They review incoming leads, break them
+                down into actionable tasks, and assign them to the right developers.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle text-success"></i> Task Assignment</li>
+                <li><i class="fas fa-check-circle text-success"></i> Quality Verification</li>
+            </ul>
+        </div>
+
+        <div class="workflow-connector"><i class="fas fa-chevron-right"></i></div>
+
+        <!-- Step 3: Developer -->
+        <div class="workflow-card">
+            <div class="step-number">03</div>
+            <div class="card-icon"><i class="fas fa-code"></i></div>
+            <h3>3. Developer Execution</h3>
+            <p><strong>Developers</strong> receive detailed briefs, update their progress in real-time, and submit
+                completed work back to the Admin for final client delivery.</p>
+            <ul class="feature-list">
+                <li><i class="fas fa-check-circle text-success"></i> Status Tracking</li>
+                <li><i class="fas fa-check-circle text-success"></i> Work Remarks</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials -->
+<section class="testimonials-section position-relative">
+    <video autoplay loop muted playsinline class="hero-bg-video">
+        <source src="{{ url_for('static', filename='footer.mp4') }}" type="video/mp4">
+    </video>
+    <div class="testimonials-overlay"></div>
+    <div class="container relative-z">
+        <div class="section-heading text-center">
+            <h2>What Our Clients Say</h2>
+            <p>Trusted by industry leaders to deliver intelligent systems.</p>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"Aventro Tech Solutions completely transformed our business workflow with
+                    their
+                    AI-driven agents. Highly recommended!"</p>
+                <p class="testimonial-author">- Mohammed Sabeer, Enmett Solutions</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"The level of transparency and speed delivered by their development team is
+                    unmatched in the industry Whic make my Business Better."</p>
+                <p class="testimonial-author">- Ameer, Adam Caterings</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"Using AVENTRO CRM has streamlined our communications and lead tracking
+                    beautifully. A stellar product."</p>
+                <p class="testimonial-author">- Joel Fernando, Champ Academy</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"Their agent-based systems have saved us countless hours. Truly a modern
+                    tech
+                    partner."</p>
+                <p class="testimonial-author">- Deviya, Dazzling Kids Learning Academy</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"The research work completed at Aventro Tech Solutions demonstrates strong
+                    technical knowledge, analytical thinking, and a practical approach to solving real-world problems.
+                    "</p>
+                <p class="testimonial-author">- Raghul, UK-London.</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"The research work at Aventro Tech Solutions reflects creativity,
+                    dedication, and a strong ability to explore innovative technical solutions.
+                    "</p>
+                <p class="testimonial-author">- Kumanan, London-UK</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"The travel software developed by the Aventro Tech Solutions team
+                    demonstrates excellent functionality, intuitive design, and a practical approach to simplifying
+                    travel-related operations.
+                    "</p>
+                <p class="testimonial-author">- Abdul Rahaman, Travel Hub</p>
+            </div>
+            <div class="testimonial-card">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <p class="testimonial-text">"The St. Antony Girls School website developed by the Aventro Tech Solutions
+                    team presents a clean, informative, and user-friendly digital platform for students, parents, and
+                    staff.
+                    "</p>
+                <p class="testimonial-author">- Aswin Kumar, St. Antony Girls School Staff</p>
+            </div>
+        </div>
+    </div>
+</section>
+</div>
+
+{% endblock %}

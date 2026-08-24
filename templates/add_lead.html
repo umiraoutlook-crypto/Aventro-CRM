@@ -1,0 +1,64 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="form-container">
+    <div class="form-header">
+        <h2><i class="fas fa-user-plus"></i> Add New Lead</h2>
+        <a href="{{ url_for('bde_dashboard') }}" class="btn-outline">Back to Dashboard</a>
+    </div>
+    <form method="POST" action="{{ url_for('add_lead') }}" class="crm-form">
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="client_name">Client Name *</label>
+                <input type="text" id="client_name" name="client_name" required>
+            </div>
+            <div class="form-group col-md-6">
+                <label for="business_name">Business Name</label>
+                <input type="text" id="business_name" name="business_name">
+            </div>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email">
+            </div>
+            <div class="form-group col-md-6">
+                <label for="phone">Phone / WhatsApp Number *</label>
+                <input type="text" id="phone" name="phone" required>
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="requirement">Requirement Details *</label>
+            <textarea id="requirement" name="requirement" rows="4" required></textarea>
+        </div>
+        
+        <div class="form-row">
+            <div class="form-group col-md-4">
+                <label for="quoted_amount">Quoted Amount ($)</label>
+                <input type="number" step="0.01" id="quoted_amount" name="quoted_amount">
+            </div>
+            <div class="form-group col-md-4">
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                </select>
+            </div>
+            <div class="form-group col-md-4">
+                <label for="follow_up_date">Follow-up Date</label>
+                <input type="date" id="follow_up_date" name="follow_up_date">
+            </div>
+        </div>
+        
+        <div class="form-group">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="notes" rows="2"></textarea>
+        </div>
+        
+        <button type="submit" class="btn-primary btn-lg mt-3"><i class="fas fa-save"></i> Save Lead</button>
+    </form>
+</div>
+{% endblock %}

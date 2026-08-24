@@ -1,0 +1,44 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+<div class="dashboard-header">
+    <h2><i class="fas fa-laptop-code"></i> Developer Dashboard</h2>
+</div>
+
+<div class="table-container mt-4">
+    <div class="table-header">
+        <h3>Assigned Tasks</h3>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Task ID</th>
+                <th>Client / Requirement</th>
+                <th>Status</th>
+                <th>Assigned On</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td><small>#{{ task._id|string|truncate(8, True, '') }}</small></td>
+                <td>
+                    <strong>{{ task.lead.client_name }}</strong><br>
+                    <small>{{ task.lead.requirement[:50] }}...</small>
+                </td>
+                <td><span class="badge badge-{{ task.status|lower|replace(' ', '-') }}">{{ task.status }}</span></td>
+                <td>{{ task.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                <td>
+                    <a href="{{ url_for('task_details', task_id=task._id) }}" class="btn-sm btn-outline"><i class="fas fa-eye"></i> View & Update</a>
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="5" class="text-center">No tasks assigned yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

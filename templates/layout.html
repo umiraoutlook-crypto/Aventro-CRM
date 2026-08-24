@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AVENTRO CRM</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar {% if is_home or request.endpoint in ['login', 'register'] %}transparent-nav{% endif %}">
+        <div class="nav-brand">
+            <a href="{{ url_for('index') }}"><i class="fas fa-chart-line"></i> AVENTRO CRM</a>
+        </div>
+        <button class="mobile-menu-btn" aria-label="Toggle navigation" id="mobileMenuBtn">
+            <i class="fas fa-bars"></i>
+        </button>
+        <div class="nav-links" id="navLinks">
+            {% if session_user_id %}
+                {% if session_role == 'Admin' %}
+                    <a href="{{ url_for('admin_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                {% elif session_role == 'BDE' %}
+                    <a href="{{ url_for('bde_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                    <a href="{{ url_for('add_lead') }}"><i class="fas fa-plus-circle"></i> Add Lead</a>
+                {% elif session_role == 'Developer' %}
+                    <a href="{{ url_for('dev_dashboard') }}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                {% endif %}
+                {% if session_role != 'Admin' %}
+                    <a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Send Notification</a>
+                {% else %}
+                    <a href="{{ url_for('notifications') }}"><i class="fas fa-bell"></i> Notifications</a>
+                {% endif %}
+                <span class="nav-user"><i class="fas fa-user-circle"></i> {{ session_name }} ({{ session_role }})</span>
+                <a href="{{ url_for('logout') }}" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('register') }}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="{% if not (is_home or request.endpoint in ['login', 'register']) %}container{% endif %}">
+        <div class="{% if is_home or request.endpoint in ['login', 'register'] %}flash-messages-container{% endif %}"
+             {% if is_home or request.endpoint in ['login', 'register'] %}style="position: absolute; top: 80px; left: 0; right: 0; z-index: 1000; padding: 0 1rem; max-width: 1280px; margin: 0 auto;"{% endif %}>
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="flash-messages">
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }}">
+                                {{ message }}
+                                <span class="close-btn" onclick="this.parentElement.style.display='none';">&times;</span>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+        </div>
+        
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- Global Footer -->
+    <footer class="app-footer position-relative">
+        <video autoplay loop muted playsinline class="hero-bg-video">
+            <source src="{{ url_for('static', filename='footer.mp4') }}" type="video/mp4">
+        </video>
+        <div class="testimonials-overlay"></div>
+        <div class="footer-content container relative-z">
+            <div class="footer-logo">
+                <i class="fas fa-chart-line"></i> AVENTRO CRM
+            </div>
+            <div class="footer-contact">
+                <p><i class="fas fa-phone-alt"></i> 7904253256</p>
+                <p><i class="fas fa-envelope"></i> aventrotechsolutions@gmail.com</p>
+            </div>
+            <div class="footer-rights">
+                &copy; {{ range(2023, 2030) | random }} Aventro Tech Solutions. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
